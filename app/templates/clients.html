@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% set title = "Clients" %}
+{% set heading = "Clients" %}
+{% set subtitle = "Manage your customer relationships" %}
+{% set active = "clients" %}
+
+{% block content %}
+<section class="content-card form-card">
+    <h2>Add client</h2>
+    <form method="POST" action="/clients" class="record-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <div class="form-grid">
+            <label>Name <input name="name" required maxlength="150"></label>
+            <label>Email <input name="email" type="email"></label>
+            <label>Phone <input name="phone" maxlength="32"></label>
+            <label>Company <input name="company" maxlength="150"></label>
+        </div>
+        <label>Notes <textarea name="notes" rows="2"></textarea></label>
+        <button class="primary-button compact-button" type="submit">Add client</button>
+    </form>
+</section>
+
+<section class="content-card">
+    <div class="section-header">
+        <div>
+            <h2>All clients</h2>
+            <p class="muted">{{ clients|length }} clients</p>
+        </div>
+    </div>
+
+    {% if clients %}
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr><th>Name</th><th>Email</th><th>Phone</th><th>Company</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+            {% for client in clients %}
+                <tr>
+                    <td>{{ client.name }}</td>
+                    <td>{{ client.email or "—" }}</td>
+                    <td>{{ client.phone or "—" }}</td>
+                    <td>{{ client.company or "—" }}</td>
+                    <td class="actions-cell">
+                        <details>
+                            <summary class="text-action">Edit</summary>
+                            <form method="POST" action="/clients/{{ client.id }}/update" class="inline-edit">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                                <input name="name" value="{{ client.name }}" required>
+                                <input name="email" type="email" value="{{ client.email or '' }}" placeholder="Email">
+                                <input name="phone" value="{{ client.phone or '' }}" placeholder="Phone">
+                                <input name="company" value="{{ client.company or '' }}" placeholder="Company">
+                                <textarea name="notes" placeholder="Notes">{{ client.notes or '' }}</textarea>
+                                <button class="small-button" type="submit">Save changes</button>
+                            </form>
+                        </details>
+                        <form method="POST" action="/clients/{{ client.id }}/delete" onsubmit="return confirm('Delete this client?')">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                            <button class="danger-button" type="submit">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+        <div class="empty-state"><p>No clients yet.</p><span>Add your first client above.</span></div>
+    {% endif %}
+</section>
+{% endblock %}

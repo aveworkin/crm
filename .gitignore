@@ -8,3 +8,36 @@ wheels/
 
 # Virtual environments
 .venv
+.env
+backups/
+
+# Local development
+.venv/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Test coverage
+.coverage
+.coverage.*
+htmlcov/
+
+# macOS
+.DS_Store
+
+# Celery
+celerybeat-schedule*
+
+# Database backups
+backups/
+*.dump
+
+# Docker and build artifacts
+*.egg-info/
+dist/
+build/

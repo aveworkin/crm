@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CRM — Dashboard</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body class="dashboard-page">
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-logo">C</div>
+            <span>CRM Workspace</span>
+        </div>
+
+        <nav class="navigation">
+            <a href="/dashboard" class="nav-link active">
+                Dashboard
+            </a>
+
+            <a href="/clients" class="nav-link">Clients</a>
+            <a href="/deals" class="nav-link">Deals</a>
+            <a href="/tasks" class="nav-link">Tasks</a>
+
+            <a href="/notifications" class="nav-link">
+                Notifications
+                {% if unread_count > 0 %}
+                    <span class="notification-badge">
+                        {{ unread_count }}
+                    </span>
+                {% endif %}
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="user-email">{{ user.email }}</div>
+
+            <form method="POST" action="/logout">
+                <input
+                    type="hidden"
+                    name="csrf_token"
+                    value="{{ csrf_token }}"
+                >
+                <button class="logout-button" type="submit">
+                    Sign out
+                </button>
+            </form>
+        </div>
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Dashboard</h1>
+                <p class="muted">Your business overview</p>
+            </div>
+
+            <div class="topbar-user">
+                {{ user.email }}
+            </div>
+        </header>
+
+
+        <section class="welcome-section">
+            <h2>Welcome back!</h2>
+            <p>Here is what's happening in your CRM today.</p>
+        </section>
+
+
+        <section class="stats-grid">
+
+            <article class="stat-card">
+                <span class="stat-label">Total clients</span>
+                <strong class="stat-number">
+                    {{ clients_count }}
+                </strong>
+                <span class="stat-description">
+                    Registered clients
+                </span>
+            </article>
+
+            <article class="stat-card">
+                <span class="stat-label">Total deals</span>
+                <strong class="stat-number">
+                    {{ deals_count }}
+                </strong>
+                <span class="stat-description">
+                    All business deals
+                </span>
+            </article>
+
+            <article class="stat-card">
+                <span class="stat-label">Active deals</span>
+                <strong class="stat-number">
+                    {{ active_deals_count }}
+                </strong>
+                <span class="stat-description">
+                    New and in progress
+                </span>
+            </article>
+
+            <article class="stat-card">
+                <span class="stat-label">Active tasks</span>
+                <strong class="stat-number">
+                    {{ active_tasks_count }}
+                </strong>
+                <span class="stat-description">
+                    Tasks to complete
+                </span>
+            </article>
+
+            <article class="stat-card">
+                <span class="stat-label">Unread notifications</span>
+                <strong class="stat-number">
+                    {{ unread_count }}
+                </strong>
+                <span class="stat-description">
+                    Awaiting your attention
+                </span>
+            </article>
+
+        </section>
+
+
+        <section class="content-card">
+            <div class="section-header">
+                <div>
+                    <h2>Recent tasks</h2>
+                    <p class="muted">Your latest CRM activity</p>
+                </div>
+            </div>
+
+            {% if recent_tasks %}
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Task</th>
+                                <th>Status</th>
+                                <th>Priority</th>
+                                <th>Due date</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for task in recent_tasks %}
+                                <tr>
+                                    <td>{{ task.title }}</td>
+                                    <td>
+                                        <span class="status-label">
+                                            {{ task.status }}
+                                        </span>
+                                    </td>
+                                    <td>{{ task.priority }}</td>
+                                    <td>
+                                        {% if task.due_at %}
+                                            {{ task.due_at.strftime("%Y-%m-%d %H:%M") }}
+                                        {% else %}
+                                            —
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+            {% else %}
+
+                <div class="empty-state">
+                    <p>No tasks yet.</p>
+                    <span>Create your first task to see it here.</span>
+                </div>
+
+            {% endif %}
+        </section>
+
+        <footer class="page-footer">
+            CRM Workspace · Dashboard
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

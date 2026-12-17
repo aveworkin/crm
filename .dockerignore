@@ -1,0 +1,11 @@
+.env
+.venv/
+.git/
+.pytest_cache/
+__pycache__/
+*.pyc
+.coverage
+.DS_Store
+celerybeat-schedule*
+tests/
+backups/

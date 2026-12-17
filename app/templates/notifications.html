@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% set title = "Notifications" %}
+{% set heading = "Notifications" %}
+{% set subtitle = "Reminders and updates from your CRM" %}
+{% set active = "notifications" %}
+
+{% block content %}
+<section class="content-card">
+    <div class="section-header section-header-row">
+        <div>
+            <h2>Your notifications</h2>
+            <p class="muted">{{ unread_count }} unread</p>
+        </div>
+
+        {% if unread_count %}
+        <form method="POST" action="/notifications/read-all">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <button type="submit" class="small-button">Mark all as read</button>
+        </form>
+        {% endif %}
+    </div>
+
+    {% if notifications %}
+        <div class="notification-list">
+        {% for notification in notifications %}
+            <article class="notification-item {% if not notification.read_at %}unread{% endif %}">
+                <div class="notification-content">
+                    <div class="notification-title">
+                        {{ notification.title }}
+                        {% if not notification.read_at %}
+                            <span class="unread-dot"></span>
+                        {% endif %}
+                    </div>
+                    <p>{{ notification.message }}</p>
+                    <span class="muted notification-time">
+                        {{ notification.created_at.strftime("%Y-%m-%d %H:%M") }}
+                    </span>
+                </div>
+
+                <div class="notification-actions">
+                    {% if not notification.read_at %}
+                    <form method="POST" action="/notifications/{{ notification.id }}/read">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                        <button class="small-button" type="submit">Mark read</button>
+                    </form>
+                    {% endif %}
+
+                    <form method="POST" action="/notifications/{{ notification.id }}/delete">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                        <button class="danger-button" type="submit">Delete</button>
+                    </form>
+                </div>
+            </article>
+        {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state"><p>No notifications.</p><span>New task reminders will appear here.</span></div>
+    {% endif %}
+</section>
+{% endblock %}

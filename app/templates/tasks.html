@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% set title = "Tasks" %}
+{% set heading = "Tasks" %}
+{% set subtitle = "Organize and track your work" %}
+{% set active = "tasks" %}
+
+{% block content %}
+<section class="content-card form-card">
+    <h2>Create task</h2>
+    <form method="POST" action="/tasks" class="record-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+        <div class="form-grid">
+            <label>Title <input name="title" maxlength="200" required></label>
+            <label>Priority
+                <select name="priority">
+                    <option value="low">Low</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="high">High</option>
+                    <option value="urgent">Urgent</option>
+                </select>
+            </label>
+            <label>Client
+                <select name="client_id">
+                    <option value="">No client</option>
+                    {% for client in clients %}
+                    <option value="{{ client.id }}">{{ client.name }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label>Deal
+                <select name="deal_id">
+                    <option value="">No deal</option>
+                    {% for deal in deals %}
+                    <option value="{{ deal.id }}">{{ deal.title }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label>Due date
+                <input name="due_at" type="datetime-local">
+            </label>
+            <label>Reminder
+                <input name="reminder_at" type="datetime-local">
+            </label>
+        </div>
+
+        <label>Description <textarea name="description" rows="2"></textarea></label>
+        <button class="primary-button compact-button" type="submit">Create task</button>
+    </form>
+</section>
+
+<section class="content-card">
+    <div class="section-header">
+        <h2>All tasks</h2>
+        <p class="muted">{{ tasks|length }} tasks</p>
+    </div>
+
+    {% if tasks %}
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr><th>Task</th><th>Priority</th><th>Status</th><th>Due date</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+            {% for task in tasks %}
+                <tr>
+                    <td>
+                        <strong>{{ task.title }}</strong>
+                        {% if task.description %}
+                        <div class="muted small-description">{{ task.description }}</div>
+                        {% endif %}
+                    </td>
+                    <td>{{ task.priority }}</td>
+                    <td>
+                        <form method="POST" action="/tasks/{{ task.id }}/status" class="inline-form">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                            <select name="status">
+                                {% for value in ["todo", "in_progress", "completed", "cancelled"] %}
+                                <option value="{{ value }}" {% if task.status == value %}selected{% endif %}>{{ value }}</option>
+                                {% endfor %}
+                            </select>
+                            <button class="small-button" type="submit">Save</button>
+                        </form>
+                    </td>
+                    <td>
+                        {% if task.due_at %}
+                            {{ task.due_at.strftime("%Y-%m-%d %H:%M") }}
+                        {% else %}
+                            —
+                        {% endif %}
+                    </td>
+                    <td>
+                        <form method="POST" action="/tasks/{{ task.id }}/delete" onsubmit="return confirm('Delete this task?')">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                            <button class="danger-button" type="submit">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+        <div class="empty-state"><p>No tasks yet.</p><span>Create your first task above.</span></div>
+    {% endif %}
+</section>
+{% endblock %}

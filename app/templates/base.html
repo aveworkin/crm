@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title|default("CRM Workspace") }}</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="dashboard-page">
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <a href="/dashboard" class="sidebar-brand">
+            <div class="brand-logo">C</div>
+            <span>CRM Workspace</span>
+        </a>
+
+        <nav class="navigation">
+            <a href="/dashboard" class="nav-link {% if active == 'dashboard' %}active{% endif %}">Dashboard</a>
+            <a href="/clients" class="nav-link {% if active == 'clients' %}active{% endif %}">Clients</a>
+            <a href="/deals" class="nav-link {% if active == 'deals' %}active{% endif %}">Deals</a>
+            <a href="/tasks" class="nav-link {% if active == 'tasks' %}active{% endif %}">Tasks</a>
+            <a href="/notifications" class="nav-link {% if active == 'notifications' %}active{% endif %}">
+                Notifications
+                {% if unread_count|default(0) > 0 %}
+                    <span class="notification-badge">{{ unread_count }}</span>
+                {% endif %}
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="user-email">{{ user.email }}</div>
+            <form method="POST" action="/logout">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <button class="logout-button" type="submit">Sign out</button>
+            </form>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <h1>{{ heading|default(title|default("CRM")) }}</h1>
+                <p class="muted">{{ subtitle|default("Manage your business") }}</p>
+            </div>
+            <div class="topbar-user">{{ user.email }}</div>
+        </header>
+
+        {% block content %}{% endblock %}
+
+        <footer class="page-footer">CRM Workspace</footer>
+    </main>
+</div>
+</body>
+</html>

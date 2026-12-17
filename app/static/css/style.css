@@ -1,0 +1,795 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: #172033;
+    background: #f3f5f9;
+}
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 420px;
+    background: white;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 12px 45px rgba(20, 35, 60, 0.08);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 36px;
+}
+
+.brand h1 {
+    font-size: 22px;
+    margin: 0;
+}
+
+.brand-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: #263d70;
+    color: white;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.login-card h2 {
+    margin-bottom: 8px;
+    font-size: 26px;
+}
+
+.muted {
+    color: #7a8497;
+    margin-bottom: 30px;
+}
+
+.login-card label {
+    display: block;
+    margin: 18px 0 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.login-card input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dce1ea;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.login-card input:focus {
+    outline: 2px solid #9db8f5;
+    border-color: #476dcc;
+}
+
+.primary-button {
+    width: 100%;
+    margin-top: 26px;
+    padding: 14px;
+    border: 0;
+    border-radius: 8px;
+    background: #263d70;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.primary-button:hover {
+    background: #344f8a;
+}
+
+.error-message {
+    padding: 12px;
+    border-radius: 8px;
+    color: #a12626;
+    background: #fff0f0;
+    font-size: 14px;
+}
+
+.login-footer {
+    margin-top: 30px;
+    text-align: center;
+    color: #929bad;
+    font-size: 12px;
+}
+
+/* CRM Dashboard */
+
+.dashboard-page {
+    min-height: 100vh;
+}
+
+.app-layout {
+    min-height: 100vh;
+    display: flex;
+}
+
+.sidebar {
+    width: 250px;
+    flex-shrink: 0;
+    background: #192641;
+    color: white;
+    padding: 26px 18px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 700;
+    font-size: 17px;
+    margin-bottom: 48px;
+}
+
+.navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px;
+    border-radius: 8px;
+    color: #cbd4e4;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.nav-link.active {
+    color: white;
+    background: #344b75;
+}
+
+.nav-link.disabled {
+    opacity: 0.65;
+    cursor: default;
+}
+
+.notification-badge {
+    margin-left: auto;
+    background: #d97757;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 20px;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    border-top: 1px solid #35435c;
+    padding-top: 20px;
+}
+
+.user-email {
+    font-size: 12px;
+    color: #cbd4e4;
+    overflow-wrap: anywhere;
+    margin-bottom: 15px;
+}
+
+.logout-button {
+    width: 100%;
+    padding: 11px;
+    color: white;
+    background: #344b75;
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 35px 42px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 26px;
+    border-bottom: 1px solid #e0e5ed;
+}
+
+.topbar h1 {
+    margin: 0 0 5px;
+    font-size: 26px;
+}
+
+.topbar .muted,
+.welcome-section p,
+.section-header .muted {
+    margin: 0;
+    color: #7a8497;
+}
+
+.topbar-user {
+    font-size: 13px;
+    color: #6b7486;
+}
+
+.welcome-section {
+    margin: 32px 0;
+}
+
+.welcome-section h2 {
+    margin-bottom: 8px;
+    font-size: 23px;
+}
+
+.welcome-section p {
+    color: #7a8497;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 18px;
+    margin-bottom: 32px;
+}
+
+.stat-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: white;
+    padding: 23px;
+    border: 1px solid #e7eaf0;
+    border-radius: 12px;
+}
+
+.stat-label {
+    color: #7a8497;
+    font-size: 13px;
+}
+
+.stat-number {
+    font-size: 32px;
+    color: #263d70;
+}
+
+.stat-description {
+    font-size: 12px;
+    color: #929bad;
+}
+
+.content-card {
+    background: white;
+    border: 1px solid #e7eaf0;
+    border-radius: 12px;
+    padding: 25px;
+}
+
+.section-header {
+    margin-bottom: 22px;
+}
+
+.section-header h2 {
+    margin: 0 0 7px;
+    font-size: 19px;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+th {
+    padding: 13px;
+    color: #7a8497;
+    font-size: 12px;
+    font-weight: 600;
+    border-bottom: 1px solid #e7eaf0;
+}
+
+td {
+    padding: 16px 13px;
+    font-size: 13px;
+    border-bottom: 1px solid #f0f2f6;
+}
+
+.status-label {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 6px;
+    background: #edf2fb;
+    color: #344b75;
+}
+
+.empty-state {
+    padding: 35px 15px;
+    text-align: center;
+    color: #7a8497;
+}
+
+.empty-state p {
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+.empty-state span {
+    font-size: 13px;
+}
+
+.page-footer {
+    margin-top: 30px;
+    color: #929bad;
+    font-size: 12px;
+}
+
+@media (max-width: 800px) {
+    .sidebar {
+        width: 190px;
+        padding: 20px 12px;
+    }
+
+    .main-content {
+        padding: 25px 20px;
+    }
+
+    .topbar-user {
+        display: none;
+    }
+}
+
+@media (max-width: 560px) {
+    .app-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    .sidebar-brand {
+        margin-bottom: 18px;
+    }
+
+    .navigation {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .sidebar-bottom {
+        margin-top: 18px;
+    }
+}
+
+/* CRM record pages */
+
+.sidebar-brand {
+    color: white;
+    text-decoration: none;
+}
+
+.content-card {
+    margin-bottom: 24px;
+}
+
+.form-card h2 {
+    margin-top: 0;
+    margin-bottom: 22px;
+}
+
+.record-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.record-form label,
+.inline-edit label {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    color: #536078;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.record-form input,
+.record-form select,
+.record-form textarea,
+.inline-edit input,
+.inline-edit textarea,
+.inline-form select {
+    width: 100%;
+    min-width: 0;
+    padding: 11px 12px;
+    border: 1px solid #dce1ea;
+    border-radius: 7px;
+    background: white;
+    color: #172033;
+    font: inherit;
+    font-weight: 400;
+}
+
+.record-form textarea,
+.inline-edit textarea {
+    resize: vertical;
+}
+
+.compact-button {
+    width: auto;
+    align-self: flex-start;
+    margin-top: 4px;
+    padding: 11px 20px;
+}
+
+.actions-cell {
+    min-width: 190px;
+}
+
+.actions-cell form,
+.notification-actions form {
+    display: inline-block;
+}
+
+.inline-form {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.inline-form select {
+    min-width: 110px;
+    padding: 7px;
+    font-size: 12px;
+}
+
+.small-button,
+.danger-button,
+.text-action {
+    display: inline-block;
+    border: 0;
+    border-radius: 6px;
+    padding: 8px 11px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.small-button {
+    background: #eaf0fb;
+    color: #263d70;
+}
+
+.danger-button {
+    background: #fff0f0;
+    color: #a12626;
+}
+
+.text-action {
+    background: #edf2fb;
+    color: #263d70;
+}
+
+.inline-edit {
+    display: grid;
+    gap: 8px;
+    min-width: 220px;
+    padding: 12px 0;
+}
+
+details {
+    position: relative;
+}
+
+.section-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.small-description {
+    max-width: 280px;
+    margin-top: 5px;
+    font-size: 12px;
+}
+
+.notification-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.notification-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 19px 8px;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.notification-item.unread {
+    background: #f7f9fd;
+}
+
+.notification-content {
+    min-width: 0;
+}
+
+.notification-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-weight: 700;
+}
+
+.notification-content p {
+    margin: 8px 0;
+    font-size: 14px;
+    color: #536078;
+}
+
+.notification-time {
+    font-size: 12px;
+}
+
+.unread-dot {
+    width: 8px;
+    height: 8px;
+    background: #476dcc;
+    border-radius: 50%;
+}
+
+.notification-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+@media (max-width: 700px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .notification-item {
+        flex-direction: column;
+    }
+
+    .notification-actions {
+        width: 100%;
+    }
+}
+
+/* CRM record pages */
+
+.sidebar-brand {
+    color: white;
+    text-decoration: none;
+}
+
+.content-card {
+    margin-bottom: 24px;
+}
+
+.form-card h2 {
+    margin-top: 0;
+    margin-bottom: 22px;
+}
+
+.record-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.record-form label,
+.inline-edit label {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    color: #536078;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.record-form input,
+.record-form select,
+.record-form textarea,
+.inline-edit input,
+.inline-edit textarea,
+.inline-form select {
+    width: 100%;
+    min-width: 0;
+    padding: 11px 12px;
+    border: 1px solid #dce1ea;
+    border-radius: 7px;
+    background: white;
+    color: #172033;
+    font: inherit;
+    font-weight: 400;
+}
+
+.record-form textarea,
+.inline-edit textarea {
+    resize: vertical;
+}
+
+.compact-button {
+    width: auto;
+    align-self: flex-start;
+    margin-top: 4px;
+    padding: 11px 20px;
+}
+
+.actions-cell {
+    min-width: 190px;
+}
+
+.actions-cell form,
+.notification-actions form {
+    display: inline-block;
+}
+
+.inline-form {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.inline-form select {
+    min-width: 110px;
+    padding: 7px;
+    font-size: 12px;
+}
+
+.small-button,
+.danger-button,
+.text-action {
+    display: inline-block;
+    border: 0;
+    border-radius: 6px;
+    padding: 8px 11px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.small-button {
+    background: #eaf0fb;
+    color: #263d70;
+}
+
+.danger-button {
+    background: #fff0f0;
+    color: #a12626;
+}
+
+.text-action {
+    background: #edf2fb;
+    color: #263d70;
+}
+
+.inline-edit {
+    display: grid;
+    gap: 8px;
+    min-width: 220px;
+    padding: 12px 0;
+}
+
+details {
+    position: relative;
+}
+
+.section-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.small-description {
+    max-width: 280px;
+    margin-top: 5px;
+    font-size: 12px;
+}
+
+.notification-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.notification-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 19px 8px;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.notification-item.unread {
+    background: #f7f9fd;
+}
+
+.notification-content {
+    min-width: 0;
+}
+
+.notification-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-weight: 700;
+}
+
+.notification-content p {
+    margin: 8px 0;
+    font-size: 14px;
+    color: #536078;
+}
+
+.notification-time {
+    font-size: 12px;
+}
+
+.unread-dot {
+    width: 8px;
+    height: 8px;
+    background: #476dcc;
+    border-radius: 50%;
+}
+
+.notification-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+@media (max-width: 700px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .notification-item {
+        flex-direction: column;
+    }
+
+    .notification-actions {
+        width: 100%;
+    }
+}
